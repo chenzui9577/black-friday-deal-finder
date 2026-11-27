@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealRadar BF — Honest Black Friday Deal Finder</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, each one read at its store or in a named deals roundup, priced, timed and graded: true low, strong price, routine sale or inflated list price.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="21" fill="none" stroke="#ffb300" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#ff5252" stroke-width="3"/><circle cx="24" cy="24" r="3.5" fill="#ffb300"/><path d="M24 24 L38 10" stroke="#ffb300" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1>DealRadar <span class="bf">BF</span></h1>
+        <p class="tagline">The honest Black Friday deal finder. Every price below was read at the store or in a named deals roundup on Black Friday itself — and graded, so a padded “was” price cannot hide.</p>
+      </div>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
+    <p class="freshness" id="freshness"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <div class="search-row">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="Search deals — try “Sony”, “OLED”, “Switch”…" autocomplete="off">
+      </label>
+      <label class="sort-box">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="score">Best deal score</option>
+          <option value="discount">Biggest % off</option>
+          <option value="saving">Biggest $ saving</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <div class="chip-row" id="cat-chips" role="group" aria-label="Category"></div>
+    <div class="filter-row">
+      <label>Store
+        <select id="store"></select>
+      </label>
+      <label>Discount
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="verdict">
+          <option value="">All verdicts</option>
+          <option value="low">True low</option>
+          <option value="strong">Strong price</option>
+          <option value="routine">Routine sale</option>
+          <option value="inflated">Inflated list</option>
+        </select>
+      </label>
+      <button id="clear" type="button">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="legend" aria-label="How to read the verdicts">
+    <h2>How we grade a “deal”</h2>
+    <ul>
+      <li><span class="badge v-low">True low</span> At or near the lowest price we have seen tracked for it — buy without homework.</li>
+      <li><span class="badge v-strong">Strong price</span> A deep, real cut against the price the product actually sells for.</li>
+      <li><span class="badge v-routine">Routine sale</span> Real money off, but this price comes back most sale events.</li>
+      <li><span class="badge v-inflated">Inflated list</span> The “was” price is a launch MSRP almost nobody pays — judge it on the sale price alone.</li>
+    </ul>
+  </section>
+
+  <p class="result-count" id="result-count" role="status"></p>
+  <section class="grid" id="grid" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match that combination. Loosen a filter — the radar sweeps the whole board.</p>
+
+  <section class="method">
+    <h2>Where these prices came from</h2>
+    <p>Each card names its source and the time its price was checked (China Standard Time, UTC+8, on Black Friday, 28 November 2026). Prices were read in the roundups and store sale pages listed on the cards — TechSpot’s Black Friday roundup, Benzinga’s Black Friday tech report, WIRED’s featured deals, The Sun Report’s checked list, 9to5toys, DealNews and CNN Underscored on Best Buy’s sale, Pete Matheson’s price-checked picks, Tom’s Guide’s soundbar picks, and GamesRadar, 2ndshift and FullCleared on gaming. Black Friday prices move fast: if a store page disagrees with a card, the store page wins — that is exactly why every card carries its check time.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DealRadar BF is an original, independent finder built for Black Friday weekend 2026. Store links open that store’s own search for the product. Prices in USD.</p>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
